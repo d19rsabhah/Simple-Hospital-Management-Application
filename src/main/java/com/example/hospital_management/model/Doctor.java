@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -13,5 +14,6 @@ public class Doctor {
     private String doctorName;
     private String email;
     private String designation;
+
 
 }
