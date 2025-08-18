@@ -27,10 +27,40 @@ public class Doctor_Controller {
         return doctorMap;
     }
 
+    @GetMapping("/getDoctor/{doctorId}")
+    public Object getDoctorById(@PathVariable int doctorId) {
+        if (doctorMap.containsKey(doctorId)) {
+            return doctorMap.get(doctorId);
+        }
+        return "Doctor does not exist with given ID: " + doctorId;
+    }
+
+    @GetMapping("/findByName")
+    public Object getDoctorByName(@RequestParam("doctorName") String doctorName){
+        for (Doctor d1 : doctorMap.values()){
+            if(d1.getDoctorName().equals(doctorName)){
+                return d1;
+            }
+        }
+        return "Does not exist any Doctor with Name : " + doctorName;
+
+    }
+
     @PutMapping("/update/{id}")
     public String updateDoctor(@PathVariable int id, @RequestBody Doctor updatedDoctor){
         if(doctorMap.containsKey(id)){
             doctorMap.put(id, updatedDoctor);
+            return "Doctor Updated";
+        }
+        return "Doctor Not Found";
+    }
+
+    @PatchMapping("/update/{id}")
+    public String updateDoctorUsingPatch(@PathVariable int id, @RequestParam("designation") String doctorDesignation){
+
+        if(doctorMap.containsKey(id)){
+            Doctor obj = doctorMap.get(id);
+            obj.setDesignation(doctorDesignation);
             return "Doctor Updated";
         }
         return "Doctor Not Found";
